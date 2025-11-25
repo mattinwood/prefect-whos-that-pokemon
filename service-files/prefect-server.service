@@ -1,0 +1,21 @@
+[Unit]
+Description=Prefect Server
+After=network.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/prefect
+Environment="PATH=/opt/prefect/venv/bin"
+Environment="PREFECT_API_URL=https://prefect.knowthedata.com/api"
+Environment="PREFECT_UI_API_URL=https://prefect.knowthedata.com/api"
+Environment="PREFECT_SERVER_API_HOST=0.0.0.0"
+Environment="PREFECT_PROFILE=local-server"
+Environment="PREFECT_API_DATABASE_CONNECTION_URL=postgresql+asyncpg://prefect:*******@localhost:5432/prefect"
+ExecStart=/opt/prefect/venv/bin/prefect server start --host 0.0.0.0 --port 4200
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

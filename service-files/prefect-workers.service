@@ -1,0 +1,20 @@
+[Unit]
+Description=Prefect Worker
+After=network.target
+
+[Service]
+Type=simple
+User=prefect
+group=prefect
+WorkingDirectory=/data/
+Environment="HOME=/data"
+Environment="TMPDIR=/data/prefect_storage"
+Environment="PREFECT_LOCAL_STORAGE_PATH=/data/prefect_storage"
+Environment="PREFECT_API_URL=http://localhost:4200/api"
+Environment="PATH=/opt/prefect/venv/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/opt/prefect/venv/bin/python /data/prefect-serveall.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
